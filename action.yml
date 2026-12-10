@@ -1,0 +1,62 @@
+name: Ensemble run
+description: Run a command on the branch's Ensemble Machine (its preview, or a new one) and stream the log into the job
+author: Ensemble
+branding:
+  icon: play
+  color: purple
+
+inputs:
+  run:
+    description: The command to run on the Machine, in the repository's checkout (a shell command line)
+    required: true
+  branch:
+    description: Which branch's Machine. Default, a pull request's head branch, or the pushed branch
+    required: false
+  ref:
+    description: What the Machine moves to before the run. Default, the branch. After a merge, the base branch (set for a merged pull request)
+    required: false
+  sha:
+    description: The commit the job is for. Default, a pull request's head commit, or the pushed commit. A newer head on the branch makes the run `superseded`
+    required: false
+  change:
+    description: Run on this Ensemble Change's preview (its id)
+    required: false
+  environment:
+    description: The environment (its id or name), when the project has more than one using the repository
+    required: false
+  project:
+    description: The Ensemble project (its id), when more than one uses the repository
+    required: false
+  timeout-minutes:
+    description: Stop the command after this many minutes (at most 60)
+    required: false
+  delete:
+    description: Delete the Machine when the run ends (`true`). Never a Change's preview
+    required: false
+    default: "false"
+  api-key:
+    description: An Ensemble project key, instead of signing in as the job (`permissions id-token write`)
+    required: false
+  repo:
+    description: The repository (`owner/name`). Only with `api-key`; signed in as the job it is always the job's own
+    required: false
+  api-url:
+    description: The Ensemble API
+    required: false
+    default: https://staging.ensmbl.dev
+
+outputs:
+  run-id:
+    description: The run's id
+  status:
+    description: passed, failed, superseded, cancelled, timed_out, interrupted or could_not_run
+  exit-code:
+    description: The command's exit code, when it ran to an end
+  machine-id:
+    description: The Machine it ran on
+
+runs:
+  using: node24
+  main: src/main.js
+  post: src/post.js
+  post-if: always()
