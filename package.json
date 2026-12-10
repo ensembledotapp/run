@@ -1,6 +1,7 @@
 {
   "name": "ensemble-run-action",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Run a command on the branch's Ensemble Machine from a GitHub Actions job",
   "scripts": {
