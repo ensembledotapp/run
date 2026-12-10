@@ -1,0 +1,12 @@
+{
+  "name": "ensemble-run-action",
+  "private": true,
+  "type": "module",
+  "description": "Run a command on the branch's Ensemble Machine from a GitHub Actions job",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
